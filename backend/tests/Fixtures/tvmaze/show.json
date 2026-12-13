@@ -1,0 +1,169 @@
+{
+  "id": 1,
+  "url": "https://www.tvmaze.com/shows/1/under-the-dome",
+  "name": "Under the Dome",
+  "type": "Scripted",
+  "language": "English",
+  "genres": [
+    "Drama",
+    "Science-Fiction",
+    "Thriller"
+  ],
+  "status": "Ended",
+  "runtime": 60,
+  "averageRuntime": 60,
+  "premiered": "2013-06-24",
+  "ended": "2015-09-10",
+  "officialSite": "http://www.cbs.com/shows/under-the-dome/",
+  "schedule": {
+    "time": "22:00",
+    "days": [
+      "Thursday"
+    ]
+  },
+  "rating": {
+    "average": 6.6
+  },
+  "weight": 100,
+  "network": {
+    "id": 2,
+    "name": "CBS",
+    "country": {
+      "name": "United States",
+      "code": "US",
+      "timezone": "America/New_York"
+    },
+    "officialSite": "https://www.cbs.com/"
+  },
+  "webChannel": null,
+  "dvdCountry": null,
+  "externals": {
+    "tvrage": 25988,
+    "thetvdb": 264492,
+    "imdb": "tt1553656"
+  },
+  "image": {
+    "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/610/1525272.jpg",
+    "original": "https://static.tvmaze.com/uploads/images/original_untouched/610/1525272.jpg"
+  },
+  "summary": "<p><b>Under the Dome</b> is the story of a small town that is suddenly and inexplicably sealed off from the rest of the world by an enormous transparent dome. The town's inhabitants must deal with surviving the post-apocalyptic conditions while searching for answers about the dome, where it came from and if and when it will go away.</p>",
+  "updated": 1789071819,
+  "_embedded": {
+    "cast": [
+      {
+        "person": {
+          "id": 1,
+          "url": "https://www.tvmaze.com/people/1/mike-vogel",
+          "name": "Mike Vogel",
+          "country": {
+            "name": "United States",
+            "code": "US",
+            "timezone": "America/New_York"
+          },
+          "birthday": "1979-07-17",
+          "deathday": null,
+          "gender": "Male",
+          "image": {
+            "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/0/1815.jpg",
+            "original": "https://static.tvmaze.com/uploads/images/original_untouched/0/1815.jpg"
+          },
+          "updated": 1792261658
+        },
+        "character": {
+          "id": 1,
+          "url": "https://www.tvmaze.com/characters/1/under-the-dome-dale-barbie-barbara",
+          "name": "Dale \"Barbie\" Barbara",
+          "image": {
+            "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/0/3.jpg",
+            "original": "https://static.tvmaze.com/uploads/images/original_untouched/0/3.jpg"
+          }
+        },
+        "self": false,
+        "voice": false
+      },
+      {
+        "person": {
+          "id": 2,
+          "url": "https://www.tvmaze.com/people/2/rachelle-lefevre",
+          "name": "Rachelle Lefevre",
+          "country": {
+            "name": "Canada",
+            "code": "CA",
+            "timezone": "America/Toronto"
+          },
+          "birthday": "1979-02-01",
+          "deathday": null,
+          "gender": "Female",
+          "image": {
+            "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/82/207417.jpg",
+            "original": "https://static.tvmaze.com/uploads/images/original_untouched/82/207417.jpg"
+          },
+          "updated": 1792944144
+        },
+        "character": {
+          "id": 2,
+          "url": "https://www.tvmaze.com/characters/2/under-the-dome-julia-shumway",
+          "name": "Julia Shumway",
+          "image": {
+            "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/0/6.jpg",
+            "original": "https://static.tvmaze.com/uploads/images/original_untouched/0/6.jpg"
+          }
+        },
+        "self": false,
+        "voice": false
+      }
+    ],
+    "seasons": [
+      {
+        "id": 1,
+        "url": "https://www.tvmaze.com/seasons/1/under-the-dome-season-1",
+        "number": 1,
+        "name": "",
+        "episodeOrder": 13,
+        "premiereDate": "2013-06-24",
+        "endDate": "2013-09-16",
+        "network": {
+          "id": 2,
+          "name": "CBS",
+          "country": {
+            "name": "United States",
+            "code": "US",
+            "timezone": "America/New_York"
+          },
+          "officialSite": "https://www.cbs.com/"
+        },
+        "webChannel": null,
+        "image": {
+          "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/24/60941.jpg",
+          "original": "https://static.tvmaze.com/uploads/images/original_untouched/24/60941.jpg"
+        },
+        "summary": ""
+      },
+      {
+        "id": 2,
+        "url": "https://www.tvmaze.com/seasons/2/under-the-dome-season-2",
+        "number": 2,
+        "name": "",
+        "episodeOrder": 13,
+        "premiereDate": "2014-06-30",
+        "endDate": "2014-09-22",
+        "network": {
+          "id": 2,
+          "name": "CBS",
+          "country": {
+            "name": "United States",
+            "code": "US",
+            "timezone": "America/New_York"
+          },
+          "officialSite": "https://www.cbs.com/"
+        },
+        "webChannel": null,
+        "image": {
+          "medium": "https://static.tvmaze.com/uploads/images/medium_portrait/24/60942.jpg",
+          "original": "https://static.tvmaze.com/uploads/images/original_untouched/24/60942.jpg"
+        },
+        "summary": ""
+      }
+    ]
+  }
+}
