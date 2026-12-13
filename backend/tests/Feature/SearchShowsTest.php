@@ -63,6 +63,70 @@ class SearchShowsTest extends TestCase
         Http::assertSentCount(1);
     }
 
+    public function test_shows_unrelated_to_the_query_are_filtered_out(): void
+    {
+        Http::fake([
+            'api.tvmaze.com/search/shows*' => Http::response([
+                ['score' => 0.5, 'show' => ['id' => 1, 'name' => 'Bake Off: The Professionals']],
+                ['score' => 0.4, 'show' => ['id' => 2, 'name' => 'The Office']],
+            ]),
+            'api.tvmaze.com/shows/1/akas' => Http::response([['name' => 'Bake Off: Crème de la Crème']]),
+        ]);
+
+        $this->getJson('/api/shows?q=the offi')
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.name', 'The Office');
+    }
+
+    public function test_shows_matching_an_alternative_title_are_kept(): void
+    {
+        Http::fake([
+            'api.tvmaze.com/search/shows*' => Http::response([
+                ['score' => 0.5, 'show' => ['id' => 82, 'name' => 'Game of Thrones']],
+            ]),
+            'api.tvmaze.com/shows/82/akas' => Http::response([
+                ['name' => 'Il trono di spade', 'country' => ['code' => 'IT']],
+                ['name' => 'Juego de Tronos', 'country' => ['code' => 'ES']],
+            ]),
+        ]);
+
+        $this->getJson('/api/shows?q=juego de tronos')
+            ->assertOk()
+            ->assertJsonPath('data.0.name', 'Game of Thrones');
+    }
+
+    public function test_alternative_titles_are_cached(): void
+    {
+        Http::fake([
+            'api.tvmaze.com/search/shows*' => Http::response([
+                ['score' => 0.5, 'show' => ['id' => 82, 'name' => 'Game of Thrones']],
+            ]),
+            'api.tvmaze.com/shows/82/akas' => Http::response([['name' => 'Juego de Tronos']]),
+        ]);
+
+        $this->getJson('/api/shows?q=juego de tronos')->assertOk();
+        $this->getJson('/api/shows?q=juego de trono')->assertOk();
+
+        Http::assertSentCount(3);
+    }
+
+    public function test_a_failing_akas_request_does_not_break_the_search(): void
+    {
+        Http::fake([
+            'api.tvmaze.com/search/shows*' => Http::response([
+                ['score' => 0.5, 'show' => ['id' => 1, 'name' => 'Strong']],
+                ['score' => 0.4, 'show' => ['id' => 2, 'name' => 'Strange']],
+            ]),
+            'api.tvmaze.com/shows/1/akas' => Http::response(null, 500),
+        ]);
+
+        $this->getJson('/api/shows?q=strang')
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.name', 'Strange');
+    }
+
     public function test_it_answers_503_when_tvmaze_cannot_be_reached(): void
     {
         Http::fake(fn () => throw new ConnectionException('Connection timed out'));

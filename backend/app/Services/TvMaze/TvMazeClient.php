@@ -9,7 +9,9 @@ use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Factory as Http;
 use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Http\Client\Pool;
 use Illuminate\Http\Client\RequestException;
+use Illuminate\Http\Client\Response;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Throwable;
@@ -23,6 +25,7 @@ class TvMazeClient
         private readonly int $timeout = 5,
         private readonly int $retries = 2,
         private readonly int $cacheTtl = 600,
+        private readonly int $akasCacheTtl = 86400,
     ) {}
 
     /**
@@ -58,6 +61,53 @@ class TvMazeClient
         }
 
         return Show::fromTvMaze($data);
+    }
+
+    /**
+     * Shows whose akas can't be fetched are left out instead of failing the search.
+     *
+     * @param  list<int>  $ids
+     * @return array<int, list<string>>
+     */
+    public function akas(array $ids): array
+    {
+        $akas = [];
+        $missing = [];
+
+        foreach ($ids as $id) {
+            $cached = $this->cache->get("tvmaze:akas:{$id}");
+
+            if ($cached === null) {
+                $missing[] = $id;
+            } else {
+                $akas[$id] = $cached;
+            }
+        }
+
+        if ($missing === []) {
+            return $akas;
+        }
+
+        $responses = $this->http->pool(fn (Pool $pool) => array_map(
+            fn (int $id) => $pool->as((string) $id)
+                ->baseUrl($this->baseUrl)
+                ->acceptJson()
+                ->timeout($this->timeout)
+                ->get("shows/{$id}/akas"),
+            $missing,
+        ));
+
+        foreach ($responses as $id => $response) {
+            if (! $response instanceof Response || ! $response->successful() || ! is_array($response->json())) {
+                continue;
+            }
+
+            $names = array_values(array_filter(array_column($response->json(), 'name')));
+            $this->cache->put("tvmaze:akas:{$id}", $names, $this->akasCacheTtl);
+            $akas[(int) $id] = $names;
+        }
+
+        return $akas;
     }
 
     private function get(string $uri, array $query = []): ?array
