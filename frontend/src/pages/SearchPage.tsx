@@ -90,8 +90,8 @@ export default function SearchPage() {
             title="No shows found"
             description={
               <>
-                We couldn't find anything matching <span className="font-medium text-ink-700">“{query}”</span>. Check
-                the spelling or try a different title.
+                We couldn't find anything matching <span className="font-medium text-ink-700">“{query}”</span>. Make
+                sure the last word is complete, or try a different title.
               </>
             }
           />

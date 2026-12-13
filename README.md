@@ -139,13 +139,15 @@ La estructura sigue el MVC de Laravel, adaptado a una API que no tiene base de d
 
 **Gestión de errores de comunicación.** El cliente tiene timeout (5 s) y reintenta hasta 2 veces con espera cuando hay fallos de conexión, errores 5xx o un 429 (TVMaze limita a unas 20 peticiones cada 10 segundos). Si aun así falla, lanza `TvMazeUnavailableException`, que se registra en el log con el código de TVMaze y devuelve al cliente un 502/503 con un mensaje genérico, sin detalles internos. Un 404 de TVMaze se convierte en `ShowNotFoundException` y la API responde con 404.
 
+**Relevancia de la búsqueda.** La búsqueda de TVMaze es difusa: tolera erratas y también busca en los títulos alternativos (akas) de cada serie. Pero no entiende palabras a medias, y con la búsqueda en vivo eso hace que devuelva series sin relación (con "the offi" sale *Bake Off: The Professionals*). Por eso `ShowSearch` filtra los resultados con `TitleMatcher`: una serie se queda si cada palabra buscada aparece en su título (se ignoran mayúsculas, acentos y puntuación), como inicio de palabra o con una errata de una letra en palabras completas de 5 o más letras. Si el título no coincide, se consultan sus akas en paralelo (`Http::pool`, cacheados 24 h). Así "juego de tronos" sigue encontrando *Game of Thrones*. Si fallan los akas de una serie, esa serie se descarta, pero la búsqueda no da error. Como consecuencia, una palabra a medio escribir sin coincidencias da "sin resultados" hasta completarla, porque TVMaze no hace búsqueda por prefijo.
+
 **Caché.** Las respuestas de TVMaze se cachean 10 minutos (`TVMAZE_CACHE_TTL`). Reduce la latencia, evita chocar con el rate limit de TVMaze y hace que la búsqueda en vivo del frontend sea barata. Los errores no se cachean.
 
 **MariaDB.** El enunciado indica que no hace falta persistencia, así que no hay tablas de dominio. MariaDB se usa como almacén del caché de Laravel (driver `database`) y para las tablas del framework. Así la caché es compartida y sobrevive a reinicios del contenedor. Si se prefiere no tener base de datos, basta con `CACHE_STORE=file`.
 
 **Seguridad.** La sinopsis de TVMaze viene en HTML. El backend la convierte a texto plano para que el frontend no tenga que usar `dangerouslySetInnerHTML`. CORS solo admite `GET` desde `FRONTEND_URL`, y las rutas tienen rate limiting.
 
-**Tests.** Hay tests de feature de ambos endpoints con `Http::fake()` y fixtures reales de TVMaze (`tests/Fixtures`): búsqueda, resultados vacíos, validación, caché, reintentos, 404, 502 y 503. También hay tests unitarios del mapeo de datos. Ninguno hace llamadas reales a la API.
+**Tests.** Hay tests de feature de ambos endpoints con `Http::fake()` y fixtures reales de TVMaze (`tests/Fixtures`): búsqueda, filtrado de resultados sin relación, títulos alternativos, resultados vacíos, validación, caché, reintentos, 404, 502 y 503. También hay tests unitarios del mapeo de datos y del `TitleMatcher`. Ninguno hace llamadas reales a la API.
 
 ### Frontend
 
